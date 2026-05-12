@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nguyên Cinema</title>
+  <link rel="stylesheet" href="./CSS/pro.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+  <link rel="stylesheet" href="./CSS/chatbot.css" />
+</head>
+
+<script src="https://www.w3schools.com/lib/w3.js"></script>
+
+<body>
+
+  <header>
+    <img src="ảnh/logo.png" alt="logo">
+    <h1>Nguyên's Cinema</h1>
+    <button class="buy-ticket-btn" onclick="openPayment('Chưa chọn phim')">Thanh toán</button>
+    <a href="./HTML/dangnhap.html"><i class="fa-regular fa-circle-user"></i></a>
+  </header>
+
+  <nav>
+
+
+    <!-- Search box -->
+    <form class="search-box" onsubmit="return false;">
+      <input type="text" id="searchInput" placeholder="Tìm phim...">
+      <button type="button" onclick="searchMovie()"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+  </nav>
+
+  <img class="slides" src="ảnh/anh 1.1.jpg" width="100%">
+  <img class="slides" src="ảnh/anh 1.2.png" width="100%">
+  <img class="slides" src="ảnh/anh 1.png" width="100%">
+
+  <script>
+    w3.slideshow(".slides", 1500);
+  </script>
+
+  <div class="container">
+    <h2>NOW SHOWING</h2>
+    <div class="grid">
+      <!-- Card 1 -->
+      <label for="modal1" class="movie-card">
+        <img src="https://starlight.vn/Areas/Admin/Content/Fileuploads/images/Poster2024/Lam-giau-voi-ma-2-new.jpg"
+          alt="">
+        <div class="info">
+          <h4>Làm Giàu Với Ma: Cuộc Chiến Hột Xoàn</h4>
+          <p>Comedy | Action | 120 mins</p>
+        </div>
+      </label>
+      <input type="checkbox" id="modal1">
+      <div class="overlay">
+        <div class="modal">
+          <iframe width="560" height="500" src="https://www.youtube.com/embed/GAV25aB_1KE?si=xxla3c7-ZFyURfyS"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <h2>Làm Giàu Với Ma: Cuộc Chiến Hột Xoàn</h2>
+          <p>Hành trình đầy bi hài của 5 con người với những toan tính khác nhau nhằm đưa thi thể minh tinh Anh Thư
+            (Ngọc
+            Xuân) về quê nhà, đổi lại, hồn ma của cô hứa sẽ trả cho họ chiếc nhẫn kim cương trị giá 9 tỷ. Ai sẽ là người
+            giành được phần thưởng, hay chuyến đi sẽ bộc lộ phần xấu xa nhất bên trong họ?</p>
+          <div class="modal">
+            <div class="modal-footer">
+              <button class="booking-btn" onclick="openBooking('Làm Giàu Với Ma')">Đặt vé & Dịch vụ</button>
+            </div>
+          </div>
+          <label for="modal1" class="close-btn">&times;</label>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <label for="modal2" class="movie-card">
+        <img
+          src="https://starlight.vn/Areas/Admin/Content/Fileuploads/images/Poster2024/The-conjuring-Nghi-le-cuoi-cung.jpg"
+          alt="">
+        <div class="info">
+          <h4>The Conjuring: Nghi Lễ Cuối Cùng</h4>
+          <p>Horror | 130 mins</p>
+        </div>
+      </label>
+      <input type="checkbox" id="modal2">
+      <div class="overlay">
+        <div class="modal">
+          <iframe width="560" height="500" src="https://www.youtube.com/embed/sbsNPOzdBg0?si=bQ--qJ65B92q4MgK"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <h2>The Conjuring: Nghi Lễ Cuối Cùng</h2>
+          <p>Đến với hồi kết của vũ trụ The Conjuring, The Conjuring: Nghi Lễ Cuối Cùng theo chân cặp đôi trừ tà Ed và
+            Lorraine Warrent đối mặt với một thế lực ác quỷ, kẻ đã reo rắc nỗi kinh hoàng cho gia đình Smurl trong suốt
+            hơn một thập kỷ. Bộ phim lần này cũng được dựa trên một trong những vụ án có thật mà gia đình Warren đã trải
+            qua.</p>
+          <div class="modal">
+            <div class="modal-footer">
+              <button class="booking-btn" onclick="openBooking('The Conjuring: Nghi Lễ Cuối Cùng')">Đặt vé & Dịch
+                vụ</button>
+            </div>
+          </div>
+          <label for="modal2" class="close-btn">&times;</label>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <label for="modal3" class="movie-card">
+        <img src="https://www.vietphucinema.com/temp/-uploaded-hinhphim-2025-8_muadodoc1_cr_500x700.jpg" alt="">
+        <div class="info">
+          <h4>Mưa Đỏ</h4>
+          <p>Drama | History | 120 mins</p>
+        </div>
+      </label>
+      <input type="checkbox" id="modal3">
+      <div class="overlay">
+        <div class="modal">
+          <iframe width="560" height="500" src="https://www.youtube.com/embed/BD6PoZJdt_M?si=8qKUhBw2S7gJXAM5"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <h2>Mưa Đỏ</h2>
+          <p>“Mưa Đỏ” - Phim truyện điện ảnh về đề tài chiến tranh cách mạng, kịch bản của nhà văn Chu Lai, lấy cảm hứng
+            và hư cấu từ sự kiện 81 ngày đêm chiến đấu anh dũng, kiên cường của nhân dân và cán bộ, chiến sĩ bảo vệ
+            Thành
+            Cổ Quảng Trị năm 1972. Tiểu đội 1 gồm toàn những thanh niên trẻ tuổi và đầy nhiệt huyết là một trong những
+            đơn
+            vị chiến đấu, bám trụ tại trận địa khốc liệt này. Bộ phim là khúc tráng ca bằng hình ảnh, là nén tâm nhang
+            tri
+            ân và tưởng nhớ những người con đã dâng hiến tuổi thanh xuân cho đất nước, mang âm hưởng của tình yêu, tình
+            đồng đội thiêng liêng, là khát vọng hòa bình, hoà hợp dân tộc của nhân dân Việt Nam.</p>
+          <div class="modal">
+            <div class="modal-footer">
+              <button class="booking-btn" onclick="openBooking('Mưa Đỏ')">Đặt vé & Dịch vụ</button>
+            </div>
+          </div>
+          <label for="modal3" class="close-btn">&times;</label>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <label for="modal4" class="movie-card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/vi/thumb/b/bb/%C3%81p_ph%C3%ADch_Thanh_g%C6%B0%C6%A1m_di%E1%BB%87t_qu%E1%BB%B7-_V%C3%B4_h%E1%BA%A1n_th%C3%A0nh.jpg/250px-%C3%81p_ph%C3%ADch_Thanh_g%C6%B0%C6%A1m_di%E1%BB%87t_qu%E1%BB%B7-_V%C3%B4_h%E1%BA%A1n_th%C3%A0nh.jpg"
+          alt="">
+        <div class="info">
+          <h4>Thanh Gươm Diệt Quỷ: Vô Hạn Thành</h4>
+          <p>Action | Anime | 120 mins</p>
+        </div>
+      </label>
+      <input type="checkbox" id="modal4">
+      <div class="overlay">
+        <div class="modal">
+          <iframe width="560" height="500" src="https://www.youtube.com/embed/BSkUboiyeCo?si=AiVRyLYiXqX1rIKy"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <h2>Thanh Gươm Diệt Quỷ: Vô Hạn Thành</h2>
+          <p>Bộ phim đầu tiên trong bộ ba phim Thanh Gươm Diệt Quỷ: Vô Hạn Thành. Đây là phần bắt đầu cho trận chiến
+            cuối
+            cùng giữa Sát Quỷ Đoàn cùng Muzan và bè lũ quỷ tại Vô Hạn Thành. Bộ phim quy tụ gần như toàn bộ Trụ Cột &
+            các
+            nhân vật chính đối đầu nhóm Thượng Huyền mạnh nhất của Muzan; cùng bối cảnh Vô Hạn Thành phức tạp, kiến trúc
+            đảo lộn và di chuyển liên tục hứa hẹn mang đến những trận chiến đấu đầy mãn nhãn.</p>
+          <div class="modal">
+            <div class="modal-footer">
+              <button class="booking-btn" onclick="openBooking('Thanh Gươm Diệt Quỷ: Vô Hạn Thành')">Đặt vé & Dịch
+                vụ</button>
+            </div>
+          </div>
+          <label for="modal4" class="close-btn">&times;</label>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <label for="modal5" class="movie-card">
+        <img src="https://upload.wikimedia.org/wikipedia/en/9/95/Chainsaw_Man_Reze_Arc_movie_poster.jpg" alt="">
+        <div class="info">
+          <h4>Chainsaw Man – The Movie: Chương Reze</h4>
+          <p>Action | Anime | 100 mins</p>
+        </div>
+      </label>
+      <input type="checkbox" id="modal5">
+      <div class="overlay">
+        <div class="modal">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/tAzAhDNdehs?si=Fp0JNPOXijaKjdEs"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <h2>Chainsaw Man – The Movie: Chương Reze</h2>
+          <p>Chainsaw Man – The Movie: Chương Reze theo chân Denji khi anh gặp Reze – một cô gái bí ẩn mang đến cả tình
+            yêu lẫn hiểm họa. Trong thế giới đầy quỷ dữ và phản bội, Denji phải chiến đấu để sống còn… và để hiểu trái
+            tim mình.</p>
+          <div class="modal">
+            <div class="modal-footer">
+              <button class="booking-btn" onclick="openBooking('Chainsaw Man – The Movie: Chương Reze')">Đặt vé & Dịch
+                vụ</button>
+            </div>
+          </div>
+          <label for="modal5" class="close-btn">&times;</label>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <label for="modal6" class="movie-card">
+        <img src="ảnh/avatar.png" alt="">
+        <div class="info">
+          <h4>Avatar: Dòng Chảy Của Nước</h4>
+          <p>Action | Science Fiction | 190 mins</p>
+        </div>
+      </label>
+      <input type="checkbox" id="modal6">
+      <div class="overlay">
+        <div class="modal">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/gq2xKJXYZ80?si=SSMCxM1Kc6benldc"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <h2>Avatar: Dòng Chảy Của Nước</h2>
+          <p>Jake Sully sống cùng gia đình mới của mình trên hành tinh Pandora. Khi một mối đe dọa quen thuộc quay trở
+            lại để kết thúc những gì đã bắt đầu trước đó, Jake phải hợp tác với Neytiri và quân đội của tộc Na'vi để bảo
+            vệ hành tinh của họ.</p>
+          <div class="modal">
+            <div class="modal-footer">
+              <button class="booking-btn" onclick="openBooking('Avatar: Dòng Chảy Của Nước')">Đặt vé & Dịch vụ</button>
+            </div>
+          </div>
+          <label for="modal6" class="close-btn">&times;</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="payment-overlay">
+    <div class="payment-modal">
+      <span class="close-payment" onclick="closePayment()">&times;</span>
+      <h2>Thanh Toán Vé Xem Phim</h2>
+      <p id="selectedMovieText">Phim: </p>
+
+      <div class="payment-methods">
+        <h3>Chọn phương thức thanh toán:</h3>
+
+        <label class="method-option">
+          <input type="radio" name="pay-method" value="card" checked onclick="togglePaymentDetail('card')">
+          <span>Thanh toán bằng thẻ (Visa/Mastercard)</span>
+        </label>
+
+        <label class="method-option">
+          <input type="radio" name="pay-method" value="qr" onclick="togglePaymentDetail('qr')">
+          <span>Quét mã QR chuyển khoản</span>
+        </label>
+      </div>
+
+      <div id="cardDetail" class="payment-detail">
+        <input type="text" placeholder="Số thẻ (16 chữ số)">
+        <div style="display: flex; gap: 10px;">
+          <input type="text" placeholder="MM/YY">
+          <input type="text" placeholder="CVV">
+        </div>
+      </div>
+
+      <div id="qrDetail" class="payment-detail" style="display: none; text-align: center;">
+        <p>Vui lòng quét mã QR dưới đây để thanh toán:</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=NguyenCinemaPayment" alt="QR Code">
+        <p>Nội dung: <strong>THANHTOAN VEPHIM</strong></p>
+      </div>
+
+      <button class="confirm-btn" onclick="processPayment()">Xác nhận thanh toán</button>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="booking-overlay">
+    <div class="booking-content">
+      <span class="close-booking" onclick="closeBooking()">×</span>
+      <h2 id="bookingMovieName">Tên Phim</h2>
+
+      <div class="seat-selection">
+        <h3>Chọn chỗ ngồi:</h3>
+        <div class="screen">MÀN HÌNH</div>
+        <div id="seatGrid" class="seat-grid"></div>
+      </div>
+
+      <div class="extra-services">
+        <h3>Mua thêm Bỏng & Nước:</h3>
+        <div class="service-item">
+          <span>Bỏng ngô (60k)</span>
+          <input type="number" id="popcornQty" min="0" value="0" oninput="updateTotal()">
+        </div>
+        <div class="service-item">
+          <span>Nước ngọt (30k)</span>
+          <input type="number" id="waterQty" min="0" value="0" oninput="updateTotal()">
+        </div>
+      </div>
+
+      <div class="total-price">
+        Tổng cộng: <span id="totalAmount">0</span>đ
+      </div>
+
+      <button id="btnGoToPayment" class="next-to-pay-btn" onclick="goToPayment()">
+        Tiếp tục thanh toán
+      </button>
+    </div>
+  </div>
+
+  <div>
+        <!-- Chatbot Toggler -->
+    <button id="chatbot-toggler">
+      <span class="material-symbols-rounded">mode_comment</span>
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="chatbot-popup">
+      <!-- Chatbot Header -->
+      <div class="chat-header">
+        <div class="header-info">
+          <svg class="chatbot-logo" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 1024 1024">
+            <path
+              d="M738.3 287.6H285.7c-59 0-106.8 47.8-106.8 106.8v303.1c0 59 47.8 106.8 106.8 106.8h81.5v111.1c0 .7.8 1.1 1.4.7l166.9-110.6 41.8-.8h117.4l43.6-.4c59 0 106.8-47.8 106.8-106.8V394.5c0-59-47.8-106.9-106.8-106.9zM351.7 448.2c0-29.5 23.9-53.5 53.5-53.5s53.5 23.9 53.5 53.5-23.9 53.5-53.5 53.5-53.5-23.9-53.5-53.5zm157.9 267.1c-67.8 0-123.8-47.5-132.3-109h264.6c-8.6 61.5-64.5 109-132.3 109zm110-213.7c-29.5 0-53.5-23.9-53.5-53.5s23.9-53.5 53.5-53.5 53.5 23.9 53.5 53.5-23.9 53.5-53.5 53.5zM867.2 644.5V453.1h26.5c19.4 0 35.1 15.7 35.1 35.1v121.1c0 19.4-15.7 35.1-35.1 35.1h-26.5zM95.2 609.4V488.2c0-19.4 15.7-35.1 35.1-35.1h26.5v191.3h-26.5c-19.4 0-35.1-15.7-35.1-35.1zM561.5 149.6c0 23.4-15.6 43.3-36.9 49.7v44.9h-30v-44.9c-21.4-6.5-36.9-26.3-36.9-49.7 0-28.6 23.3-51.9 51.9-51.9s51.9 23.3 51.9 51.9z"
+            />
+          </svg>
+          <h2 class="logo-text">Chatbot</h2>
+        </div>
+        <button id="close-chatbot" class="material-symbols-rounded">keyboard_arrow_down</button>
+      </div>
+      <!-- Chatbot Body -->
+      <div class="chat-body">
+        <div class="message bot-message">
+          <svg class="bot-avatar" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 1024 1024">
+            <path
+              d="M738.3 287.6H285.7c-59 0-106.8 47.8-106.8 106.8v303.1c0 59 47.8 106.8 106.8 106.8h81.5v111.1c0 .7.8 1.1 1.4.7l166.9-110.6 41.8-.8h117.4l43.6-.4c59 0 106.8-47.8 106.8-106.8V394.5c0-59-47.8-106.9-106.8-106.9zM351.7 448.2c0-29.5 23.9-53.5 53.5-53.5s53.5 23.9 53.5 53.5-23.9 53.5-53.5 53.5-53.5-23.9-53.5-53.5zm157.9 267.1c-67.8 0-123.8-47.5-132.3-109h264.6c-8.6 61.5-64.5 109-132.3 109zm110-213.7c-29.5 0-53.5-23.9-53.5-53.5s23.9-53.5 53.5-53.5 53.5 23.9 53.5 53.5-23.9 53.5-53.5 53.5zM867.2 644.5V453.1h26.5c19.4 0 35.1 15.7 35.1 35.1v121.1c0 19.4-15.7 35.1-35.1 35.1h-26.5zM95.2 609.4V488.2c0-19.4 15.7-35.1 35.1-35.1h26.5v191.3h-26.5c-19.4 0-35.1-15.7-35.1-35.1zM561.5 149.6c0 23.4-15.6 43.3-36.9 49.7v44.9h-30v-44.9c-21.4-6.5-36.9-26.3-36.9-49.7 0-28.6 23.3-51.9 51.9-51.9s51.9 23.3 51.9 51.9z"
+            />
+          </svg>
+          <!-- prettier-ignore -->
+          <div class="message-text"> Hey there  <br /> How can I help you today? </div>
+        </div>
+      </div>
+      <!-- Chatbot Footer -->
+      <div class="chat-footer">
+        <form action="#" class="chat-form">
+          <textarea placeholder="Message..." class="message-input" required></textarea>
+          <div class="chat-controls">
+            <button type="button" id="emoji-picker" class="material-symbols-outlined">sentiment_satisfied</button>
+            <div class="file-upload-wrapper">
+              <input type="file" accept="image/*" id="file-input" hidden />
+              <img src="#" />
+              <button type="button" id="file-upload" class="material-symbols-rounded">attach_file</button>
+              <button type="button" id="file-cancel" class="material-symbols-rounded">close</button>
+            </div>
+            <button type="submit" id="send-message" class="material-symbols-rounded">arrow_upward</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!-- Linking Emoji Mart script for emoji picker -->
+    <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+    <!-- Linking custom script -->
+    <script src="../JS/chatbot.js"></script>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column contact">
+        <h4>CONTACT US</h4>
+        <p><i class="fa-solid fa-phone"></i> Hotline: 0362692010</p>
+        <p><i class="fa-solid fa-envelope"></i> Email: support@nguyencinema.vn</p>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-discord"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>CINEMA</h4>
+        <ul>
+          <li><a href="#">Giới thiệu</a></li>
+          <li><a href="#">Tiện ích online</a></li>
+          <li><a href="#">Thẻ quà tặng</a></li>
+          <li><a href="#">Tuyển dụng</a></li>
+          <li><a href="#">Liên hệ quảng cáo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>EXPLORE</h4>
+        <ul>
+          <li><a href="#">Phim đang chiếu</a></li>
+          <li><a href="#">Phim sắp chiếu</a></li>
+          <li><a href="#">Lịch chiếu theo rạp</a></li>
+          <li><a href="#">Ưu đãi & Sự kiện</a></li>
+          <li><a href="#">Chính sách bảo mật</a></li>
+        </ul>
+      </div>
+    </div>
+      <div class="footer-column">
+        <h4>LOCATION</h4>
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.3504956805077!2d105.78267587494058!3d20.978582880658212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ad8f726b3335%3A0x5e5cd9ae6295b239!2sMindX%20Technology%20School%20(Tr%E1%BA%A7n%20Ph%C3%BA)!5e0!3m2!1svi!2s!4v1758116513086!5m2!1svi!2s"
+            width="500" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Nguyên Cinema. All Rights Reserved. Designed by Nguyên.</p>
+    </div>
+  </footer>
+
+  <script src="./JS/pro.js"></script>
+</body>
+
+</html>

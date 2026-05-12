@@ -1,0 +1,678 @@
+/* =========================================
+   1. BIẾN CƠ SỞ (VARIABLES) & RESET
+   ========================================= */
+:root {
+  --bg-dark: #141414; /* Màu nền tối chuẩn điện ảnh */
+  --primary-red: #e50914; /* Đỏ rực rỡ làm điểm nhấn */
+  --primary-red-hover: #b20710;
+  --text-light: #ffffff;
+  --text-gray: #b3b3b3;
+  --glass-bg: rgba(20, 20, 20, 0.75); /* Nền kính mờ */
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   2. HEADER & NAVIGATION
+   ========================================= */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 50px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+header img {
+  height: 50px;
+  object-fit: contain;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  flex-grow: 1;
+  padding-left: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.buy-ticket-btn {
+  background-color: var(--primary-red);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-right: 20px;
+}
+
+.buy-ticket-btn:hover {
+  background-color: var(--primary-red-hover);
+}
+
+header a {
+  color: var(--text-light);
+  font-size: 2rem;
+  transition: color 0.3s ease;
+}
+
+header a:hover {
+  color: var(--text-gray);
+}
+
+nav {
+  position: absolute;
+  top: 80px;
+  right: 50px;
+  z-index: 100;
+}
+
+.search-box {
+  display: flex;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 5px 15px;
+  backdrop-filter: blur(5px);
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  color: white;
+  outline: none;
+  width: 200px;
+}
+
+.search-box button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* =========================================
+   3. SLIDESHOW
+   ========================================= */
+.slides {
+  height: 70vh;
+  object-fit: cover;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+}
+
+/* =========================================
+   4. MOVIE GRID & CARDS (Giao diện list phim)
+   ========================================= */
+.container {
+  padding: 20px 50px;
+  margin-top: -80px; /* Kéo nội dung lên đè một chút vào gradient của ảnh */
+  position: relative;
+  z-index: 10;
+}
+
+.container h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  border-left: 5px solid var(--primary-red);
+  padding-left: 10px;
+}
+
+.grid {
+  display: grid;
+  /* Ép đúng 6 cột đều nhau */
+  grid-template-columns: repeat(6, 1fr); 
+  gap: 15px; /* Thu hẹp khoảng cách một chút để 6 phim không bị quá chật */
+  width: 100%;
+}
+
+/* Trên màn hình nhỏ (Tablet/Phone), nếu để 6 phim sẽ rất bé, 
+   nên mình thêm dòng này để nó tự xuống hàng khi màn hình quá hẹp */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.movie-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+  z-index: 2;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.movie-card .info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+  padding: 20px 10px 10px;
+  text-align: center;
+}
+
+.movie-card .info h4 {
+  font-size: 1rem;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card .info p {
+  font-size: 0.8rem;
+  color: var(--text-gray);
+}
+
+/* =========================================
+   5. MOVIE DETAIL MODAL (CSS Checkbox Hack)
+   ========================================= */
+input[type="checkbox"][id^="modal"] {
+  display: none;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+input[type="checkbox"][id^="modal"]:checked + .overlay {
+  display: flex;
+}
+
+/* =========================================
+   ĐIỀU CHỈNH POP-UP NỘI DUNG PHIM (MODAL)
+   ========================================= */
+
+/* Tinh chỉnh lại Video bên trong cho khớp khung hình mới */
+.modal iframe {
+  width: 100%;
+  height: 280px; /* Giảm chiều cao iframe để nhường chỗ cho chữ */
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal h2 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: var(--primary-red); /* Đổi màu tiêu đề cho nổi bật */
+}
+
+.modal p {
+  color: #d1d1d1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: justify; /* Căn lều hai bên cho chuyên nghiệp */
+  margin-bottom: 25px;
+}
+
+/* Hiệu ứng hiện ra mượt mà */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tùy chỉnh thanh cuộn nhỏ gọn bên trong modal (Webkit) */
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+.modal::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.booking-btn {
+  background-color: var(--primary-red);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.3s ease;
+}
+
+.booking-btn:hover {
+  background-color: var(--primary-red-hover);
+}
+
+/* Ghi đè hoặc thay thế CSS cho .close-btn hiện tại */
+.modal {
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px; /* Bo góc tròn hơn cho hiện đại */
+  padding: 30px;
+  width: 100%;
+  max-width: 750px;
+  height: auto;
+  
+  /* QUAN TRỌNG: Để nút đóng không bị cắt, ta dùng overflow: visible 
+     nhưng nội dung bên trong vẫn cần cuộn được */
+  position: relative;
+  overflow: visible; 
+  box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+}
+
+/* Tạo một vùng cuộn riêng cho nội dung phim */
+.modal-body {
+  max-height: calc(85vh - 100px);
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.close-btn {
+  position: absolute;
+  /* Đặt nút vào trong khung hình một chút để không bị lỗi overflow */
+  top: 15px;
+  right: 15px; 
+  
+  width: 35px;
+  height: 35px;
+  background: rgba(255, 255, 255, 0.1); /* Nền mờ nhẹ kiểu Glassmorphism */
+  backdrop-filter: blur(5px);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1001;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+  font-weight: normal;
+}
+
+.close-btn:hover {
+  background: var(--primary-red); /* Đổi sang đỏ khi di chuột vào */
+  transform: rotate(90deg); /* Xoay nhẹ cho sinh động */
+  color: white;
+}
+
+/* =========================================
+   6. JAVASCRIPT POPUPS (BOOKING & PAYMENT)
+   Hiệu ứng Glassmorphism sang trọng
+   ========================================= */
+.payment-overlay, .booking-overlay {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  justify-content: center; /* Căn giữa ngang */
+  align-items: center; /* Căn giữa dọc */
+}
+
+.payment-modal, .booking-content {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 30px;
+  width: 90%;
+  max-width: 550px;
+  max-height: 90vh; /* Giới hạn chiều cao */
+  overflow-y: auto; /* Bật thanh cuộn nếu nội dung dài */
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  position: relative;
+  color: white;
+  margin: auto;
+}
+
+.close-payment, .close-booking {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--text-gray);
+  transition: 0.3s;
+}
+
+.close-payment:hover, .close-booking:hover {
+  color: white;
+}
+
+/* Phần chọn ghế (Seat Selection) */
+.seat-selection {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.screen {
+  background: linear-gradient(to bottom, #ffffff 0%, #a6a6a6 100%);
+  height: 30px;
+  width: 80%;
+  margin: 0 auto 30px;
+  transform: perspective(200px) rotateX(-5deg);
+  box-shadow: 0 15px 30px rgba(255,255,255,0.2);
+  color: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+
+.seat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Styles cho ghế (Do JS render ra) */
+.seat {
+  width: 35px;
+  height: 35px;
+  background-color: #444;
+  border-radius: 8px 8px 4px 4px;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 1px solid #222;
+}
+
+.seat:hover:not(.occupied) {
+  background-color: #777;
+  transform: scale(1.1);
+}
+
+.seat.selected {
+  background-color: var(--primary-red);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+}
+
+.seat.occupied {
+  background-color: #fff;
+  cursor: not-allowed;
+}
+
+/* Dịch vụ mua thêm (Popcorn & Water) */
+.extra-services {
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.service-item input {
+  width: 60px;
+  padding: 5px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--glass-border);
+  color: white;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.total-price {
+  font-size: 1.5rem;
+  text-align: right;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.total-price span {
+  color: var(--primary-red);
+}
+
+.next-to-pay-btn, .confirm-btn {
+  background: var(--primary-red);
+  color: white;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.next-to-pay-btn:hover, .confirm-btn:hover {
+  background: var(--primary-red-hover);
+}
+
+/* Thanh toán Modal */
+.payment-methods {
+  margin: 20px 0;
+}
+
+.method-option {
+  display: block;
+  margin-bottom: 10px;
+  cursor: pointer;
+  padding: 10px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.method-option:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.payment-detail input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--glass-border);
+  color: white;
+  border-radius: 6px;
+}
+
+.payment-detail input::placeholder {
+  color: #888;
+}
+
+/* =========================================
+   7. FOOTER HIỆN ĐẠI
+   ========================================= */
+footer {
+  background: linear-gradient(180deg, #0f0f0f 0%, #000000 100%);
+  padding: 60px 50px 20px;
+  margin-top: 80px;
+  border-top: 2px solid rgba(229, 9, 20, 0.3); /* Viền đỏ mờ */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ánh sáng đỏ mờ hắt từ trên xuống */
+footer::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 100px;
+  background: var(--primary-red);
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: 0;
+}
+
+.footer-column h4 {
+  color: white;
+  margin-bottom: 25px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+/* Gạch chân đỏ dưới tiêu đề */
+.footer-column h4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--primary-red);
+  border-radius: 2px;
+}
+
+.footer-column p, .footer-column li {
+  color: #a3a3a3;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+.footer-column a {
+  color: #a3a3a3;
+  text-decoration: none;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.footer-column a:hover {
+  color: white;
+  transform: translateX(5px); /* Trượt nhẹ sang phải khi hover */
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-icons a {
+  font-size: 1.2rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.social-icons a:hover {
+  background: var(--primary-red);
+  color: white;
+  border-color: var(--primary-red);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+}
+
+/* Điều chỉnh layout chính để chứa 4 cột */
+.footer-container {
+  display: grid;
+  /* Chia 4 cột bằng nhau trên desktop */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 30px; /* Khoảng cách giữa các cột */
+  position: relative;
+  z-index: 1;
+}
+
+/* Đảm bảo iframe bản đồ lấp đầy chiều rộng của cột thứ 4 */
+.map-wrapper iframe {
+  width: 100%; /* QUAN TRỌNG: Để map không bị lòi ra ngoài */
+  height: 180px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  filter: invert(90%) hue-rotate(180deg) brightness(80%) contrast(120%); 
+  transition: 0.3s;
+}
+
+/* --- TÍNH TƯƠNG THÍCH (RESPONSIVE) --- */
+
+/* Trên Tablet: Chia thành 2 hàng, mỗi hàng 2 cột cho đỡ chật */
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Trên Mobile: Xếp chồng các cột lên nhau (1 hàng 1 cột) */
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.map-wrapper iframe:hover {
+  filter: none; /* Trở lại màu gốc khi di chuột vào bản đồ */
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  color: #777;
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 1;
+}
+
